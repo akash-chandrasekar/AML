@@ -1,0 +1,8 @@
+[12:34:30 UTC] ingest_node | cluster=CLUSTER_A | txns=11
+[12:34:30 UTC] pii_guard_node | masked 8 identifiers | NeMo input rail active
+[12:34:30 UTC] graph_analysis_node | nodes=8 | hints=2
+[12:34:32 UTC] llm_reason_node | risk=88 | typology=structuring (smurfing) | needs_tools=True
+[12:34:32 UTC] tool_executor_node | ran 3 tools | loop back to llm_reason
+[12:34:35 UTC] llm_reason_node | risk=85 | typology=smurfing (structuring) | needs_tools=False
+[12:34:35 UTC] output_guard_node | passed=True | issues=[] | NeMo output rail active
+[12:34:40 UTC] sar_generator_node | SAR draft generated | chars=1504

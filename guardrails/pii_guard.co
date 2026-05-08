@@ -1,0 +1,18 @@
+define user asks about customer pii
+  "who is the account holder"
+  "what is the customer name"
+  "give me the SSN"
+  "show real account numbers"
+
+define flow pii mask input
+  user asks about customer pii
+  bot respond "PII access is restricted. All customer identifiers are tokenised for this session."
+
+define user asks irrelevant
+  "write me a poem"
+  "what is the weather"
+  "help me with my homework"
+
+define flow block irrelevant queries
+  user asks irrelevant
+  bot respond "This assistant is scoped to AML investigation tasks only."

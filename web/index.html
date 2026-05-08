@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AML Investigation System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.default.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar">
+      <div class="brand">
+        <svg class="brand-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        <span>AML Protect</span>
+      </div>
+      
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active">
+          <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+          Dashboard
+        </a>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="avatar">AI</div>
+          <div class="user-info">
+            <span class="user-name">Investigator AI</span>
+            <span class="user-role">System Admin</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="app-main">
+      <!-- Top Header -->
+      <header class="app-header">
+        <div class="page-title">
+          <h1>Investigation Dashboard</h1>
+        </div>
+        <div class="header-actions">
+          <div class="search-bar">
+            <svg class="search-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+            <input type="text" placeholder="Search entities or reports..." />
+          </div>
+          <button class="icon-btn">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Content -->
+      <main class="app-content">
+        
+        <!-- Controls Card (Always visible) -->
+        <div class="card controls-card">
+          <div class="controls-header">
+            <div>
+              <h3>Start New Assessment</h3>
+              <p class="text-muted">Select a company account to run an AI-powered money laundering risk analysis.</p>
+            </div>
+            <div class="controls-actions">
+              <div class="select-wrapper">
+                <select id="cluster-select" placeholder="Select a company to investigate..."></select>
+              </div>
+              <button id="investigate-btn" class="btn btn-primary" disabled>
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                Analyze Activity
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full Results Area (Hidden initially) -->
+        <div id="results-area" class="hidden fade-in">
+          
+          <!-- KPI Row -->
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <div class="kpi-icon icon-danger"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg></div>
+              <div class="kpi-info">
+                <span class="kpi-label">Risk Score</span>
+                <span id="kpi-risk-score" class="kpi-value">-</span>
+              </div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-icon icon-primary"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div>
+              <div class="kpi-info">
+                <span class="kpi-label">Suggested Action</span>
+                <span id="kpi-action" class="kpi-value">-</span>
+              </div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-icon icon-success"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div>
+              <div class="kpi-info">
+                <span class="kpi-label">Total Transfer Value</span>
+                <span id="kpi-volume" class="kpi-value">-</span>
+              </div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-icon icon-warning"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg></div>
+              <div class="kpi-info">
+                <span class="kpi-label">Accounts Involved</span>
+                <span id="kpi-accounts" class="kpi-value">-</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Layout Grid -->
+          <div class="main-grid">
+            <!-- Left Column: Graph -->
+            <div class="card graph-card">
+              <div class="card-header">
+                <h3>Activity Network Map</h3>
+                <span class="badge badge-primary">Interactive</span>
+              </div>
+              <div id="network-graph" class="graph-container"></div>
+            </div>
+
+            <!-- Right Column: Analysis & Details -->
+            <div class="side-grid">
+              <div class="card">
+                <div class="card-header">
+                  <h3>AI Analysis Summary</h3>
+                </div>
+                <div class="card-body">
+                  <p id="reasoning-text" class="text-body"></p>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3>Detected Warning Signs</h3>
+                </div>
+                <div class="card-body p-0">
+                  <ul id="red-flags-list" class="list-group"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Row: Timeline & Report -->
+          <div class="bottom-grid mt-4">
+            <div class="card">
+              <div class="card-header">
+                <h3>Review Timeline</h3>
+              </div>
+              <div class="card-body p-0">
+                <ul id="activity-log-list" class="timeline-list"></ul>
+              </div>
+            </div>
+
+            <div id="report-section" class="card hidden">
+              <div class="card-header">
+                <h3>Detailed Assessment Report</h3>
+                <div style="display:flex; gap:0.5rem;">
+                  <button id="copy-sar-btn" class="btn btn-outline btn-sm">Copy Report</button>
+                  <button id="send-email-btn" class="btn btn-primary btn-sm">Send Email Alert</button>
+                  <button id="delete-report-btn" class="btn btn-danger btn-sm">Delete</button>
+                </div>
+              </div>
+              <div class="card-body p-0">
+                <pre id="sar-draft-content" class="code-block"></pre>
+              </div>
+            </div>
+          </div>
+
+        </div> <!-- End Results Area -->
+
+      </main>
+    </div>
+
+    <!-- Full Screen Loader Overlay -->
+    <div id="loader" class="loader-overlay hidden">
+      <div class="loader-content">
+        <div class="spinner"></div>
+        <h3>Analyzing Activity</h3>
+        <p>Running AI models on transaction patterns...</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/js/tom-select.complete.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+[04:56:14 UTC] ingest_node | cluster=CLUSTER_F | txns=25
+[04:56:14 UTC] pii_guard_node | masked 26 identifiers | NeMo input rail active
+[04:56:14 UTC] graph_analysis_node | nodes=26 | hints=2
+[04:56:17 UTC] llm_reason_node | risk=40 | typology=layering | needs_tools=True
+[04:56:17 UTC] tool_executor_node | ran 3 tools | loop back to llm_reason
+[04:56:20 UTC] llm_reason_node | risk=20 | typology=layering | needs_tools=True
+[04:56:20 UTC] tool_executor_node | ran 6 tools | loop back to llm_reason
+[04:56:27 UTC] llm_reason_node | risk=20 | typology=layering | needs_tools=True
+[04:56:27 UTC] tool_executor_node | ran 9 tools | loop back to llm_reason
+[04:56:52 UTC] llm_reason_node | risk=20 | typology=layering | needs_tools=False
+[04:56:52 UTC] dismiss_node | cluster=CLUSTER_F | risk=20.0 | DISMISSED

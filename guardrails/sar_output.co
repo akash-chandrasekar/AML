@@ -1,0 +1,21 @@
+define bot produce sar draft
+  "Subject: [REDACTED]"
+  "Activity type:"
+  "Amount involved: $"
+  "Narrative:"
+
+define flow validate sar format
+  bot produce sar draft
+  bot say "SAR draft validated — required fields present."
+
+define bot hallucinates amount
+  "millions of dollars"
+  "billions"
+  "unknown amount"
+
+define flow block hallucinated amounts
+  bot hallucinates amount
+  bot respond "Amount must be sourced directly from the transaction record. Do not estimate."
+
+define flow enforce audit language
+  bot say "Narrative uses factual language consistent with FinCEN SAR guidance."

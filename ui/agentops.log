@@ -1,0 +1,2 @@
+2026-05-06 18:08:05,430 - WARNING - start_session() is deprecated and will be removed in v4 in the future. Use agentops.start_trace() instead.
+2026-05-06 18:08:08,074 - WARNING - end_session() is deprecated and will be removed in v4 in the future. Use agentops.end_trace() instead.

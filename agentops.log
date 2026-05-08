@@ -1,0 +1,4 @@
+2026-05-07 15:16:37,475 - WARNING - start_session() is deprecated and will be removed in v4 in the future. Use agentops.start_trace() instead.
+2026-05-07 15:16:37,815 - INFO - Session Replay for session trace: https://app.agentops.ai/sessions?trace_id=911512fb741f56457ca1b839eb02f52b
+2026-05-07 15:16:50,381 - WARNING - end_session() is deprecated and will be removed in v4 in the future. Use agentops.end_trace() instead.
+2026-05-07 15:16:53,431 - INFO - Session Replay for session.session trace: https://app.agentops.ai/sessions?trace_id=911512fb741f56457ca1b839eb02f52b

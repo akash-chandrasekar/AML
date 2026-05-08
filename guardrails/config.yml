@@ -1,0 +1,18 @@
+models:
+  - type: main
+    engine: langchain
+    model: ChatGroq
+    parameters:
+      model_name: llama-3.3-70b-versatile
+      temperature: 0.0
+
+rails:
+  input:
+    flows:
+      - pii mask input
+      - block irrelevant queries
+  output:
+    flows:
+      - validate sar format
+      - block hallucinated amounts
+      - enforce audit language

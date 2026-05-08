@@ -1,0 +1,34 @@
+# Recommended: use Python 3.13 for the smoothest install experience.
+# Python 3.14 can trigger source builds for some optional dependencies.
+
+# Core orchestration
+
+langgraph
+langchain-core
+langchain-groq
+
+# API
+fastapi>=0.115,<0.116
+uvicorn[standard]>=0.30,<0.31
+python-multipart>=0.0.9,<0.0.10
+
+# Optional integrations
+# Observability extras:
+#   pip install -r requirements-optional.txt
+# Guardrails extras:
+#   pip install -r requirements-guardrails.txt
+# On Windows with Python 3.14, `nemoguardrails` pulls `annoy`, which may
+# require Microsoft C++ Build Tools to compile.
+
+
+# Data and graph analysis
+networkx==3.4.2
+pandas
+faker==33.1.0
+
+# Email and templating
+email-validator>=2.2,<3
+
+# Utilities
+python-dotenv==1.0.1
+pydantic-settings>=2.4,<3

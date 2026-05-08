@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# run_ui.sh - Start the browser-based review workspace
+uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload

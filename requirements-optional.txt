@@ -1,0 +1,7 @@
+# Optional observability integrations.
+# Install only if you need these features:
+#   pip install -r requirements-optional.txt
+
+agentops
+langfuse
+mlflow

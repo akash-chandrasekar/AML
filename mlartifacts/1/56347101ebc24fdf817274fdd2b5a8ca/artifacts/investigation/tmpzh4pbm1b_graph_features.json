@@ -1,0 +1,13 @@
+{
+  "node_count": 26,
+  "edge_count": 25,
+  "has_cycles": false,
+  "weakly_connected_components": 1,
+  "top_centrality_node": "ACCT-8DAF9EF7",
+  "top_centrality_score": 0.21,
+  "total_volume_usd": 234054.09,
+  "transactions_below_10k": 18,
+  "structuring_ratio": 0.72,
+  "unique_channels": 3,
+  "avg_amount_usd": 9362.16
+}

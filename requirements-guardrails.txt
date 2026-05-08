@@ -1,0 +1,10 @@
+# Optional NeMo Guardrails integration.
+# Install only if you need NeMo guardrails:
+#   pip install -r requirements-guardrails.txt
+#
+# Windows + Python 3.14 note:
+# `nemoguardrails` depends on `annoy`, which may require
+# Microsoft C++ Build Tools to build from source.
+# Python 3.13 is the safer default for this extra on Windows.
+
+nemoguardrails>=0.14,<0.22
